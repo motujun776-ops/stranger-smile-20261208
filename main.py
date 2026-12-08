@@ -22,6 +22,12 @@ def main() -> int:
     if not (1 <= len(SENTENCE) <= 280):
         print(f"sentence is {len(SENTENCE)} chars, must be 1-280", file=sys.stderr)
         return 1
+    if "://" in SENTENCE or SENTENCE.startswith(("http", "www.")):
+        print("sentence must not contain a link", file=sys.stderr)
+        return 1
+    if SENTENCE.count(".") != 1 or not SENTENCE.endswith("."):
+        print("entry must be exactly one sentence", file=sys.stderr)
+        return 1
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
